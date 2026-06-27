@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Preparation Portal</title>
+  <style>
+    :root{
+      --bg:#f5f7fb; --card:#fff; --text:#1f2937; --muted:#64748b;
+      --primary:#2563eb; --primary2:#1d4ed8; --border:#d9e2ef; --soft:#eef4ff;
+      --shadow:0 10px 30px rgba(15,23,42,.08);
+    }
+    html[data-theme="dark"]{
+      --bg:#0f172a; --card:#111827; --text:#e5eefc; --muted:#94a3b8;
+      --primary:#60a5fa; --primary2:#3b82f6; --border:#243044; --soft:#162238;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1200px;margin:auto;padding:0 18px}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.84);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    html[data-theme="dark"] .nav{background:rgba(15,23,42,.88)}
+    .nav-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+    .brand{font-weight:900;font-size:1.2rem;color:var(--primary)}
+    .menu{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .menu a{color:var(--muted);font-size:.95rem}
+    .menu a:hover{color:var(--primary)}
+    .btn,.chip,.icon-btn{border:none;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700}
+    .btn{background:var(--primary);color:#fff;box-shadow:var(--shadow)}
+    .btn:hover{background:var(--primary2)}
+    .btn-outline{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+    .icon-btn{background:var(--soft);color:var(--text);border:1px solid var(--border)}
+    .section{padding:28px 0}
+    .grid{display:grid;gap:16px}
+    .hero{display:grid;grid-template-columns:1.4fr .9fr;gap:18px;align-items:stretch;padding-top:26px}
+    .card,.hero-text,.hero-card,.mini-card,.info-box,.panel,.notice,.plan-item,.job-card{
+      background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:20px
+    }
+    .hero h1{font-size:clamp(2rem,5vw,4rem);margin:10px 0 12px;line-height:1.05}
+    .hero p{color:var(--muted);line-height:1.6}
+    .pill{display:inline-block;background:rgba(37,99,235,.12);color:var(--primary);padding:8px 12px;border-radius:999px;font-weight:700}
+    .hero-actions,.search-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .search-row input,.panel input,.panel textarea,.panel select{
+      width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text)
+    }
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .mini-card,.feature-box,.card-link{padding:18px;text-align:center}
+    .mini-card:hover,.feature-box:hover,.card-link:hover{transform:translateY(-3px)}
+    .feature-box,.card-link{background:var(--card);border:1px solid var(--border);border-radius:16px;transition:.2s ease}
+    .chip-wrap,.company-list{display:flex;gap:10px;flex-wrap:wrap}
+    .chip{background:var(--card);color:var(--text);border:1px solid var(--border)}
+    .chip:hover{border-color:var(--primary);color:var(--primary)}
+    .muted{color:var(--muted)}
+    .hidden{display:none !important}
+    .chart{width:100%;height:220px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(180deg,var(--soft),transparent)}
+    .footer{padding:24px 0;border-top:1px solid var(--border);color:var(--muted);margin-top:18px}
+    .mobile-only{display:none}
+    @media (max-width:900px){
+      .hero,.grid-3,.grid-2,.grid-4{grid-template-columns:1fr 1fr}
+      .menu{display:none;width:100%}
+      .menu.open{display:flex}
+      .mobile-only{display:inline-flex}
+      .nav-row{flex-wrap:wrap}
+    }
+    @media (max-width:720px){
+      .hero,.grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <div class="brand">PlacementPortal</div>
+      <button class="icon-btn mobile-only" id="menuBtn">☰</button>
+      <nav class="menu" id="menu">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#auth">Login</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#technical">Technical</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#interview">AI Interview</a>
+        <a href="#resume">Resume</a>
+        <a href="#planner">Planner</a>
+        <a href="#company">Companies</a>
+        <a href="#contact">Contact</a>
+        <button class="icon-btn" id="themeBtn">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero section" id="home">
+      <div class="hero-text">
+        <span class="pill">Campus Placements • AI Prep • Career Tools</span>
+        <h1>Prepare, practice, and get placed.</h1>
+        <p>A single-file placement portal with home, login/register, dashboard, technical notes, aptitude quiz, coding practice, AI mock interview UI, resume builder, study planner, company prep, notifications, and contact form.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#auth">Get Started</a>
+          <a class="btn btn-outline" href="#features">Explore Features</a>
+        </div>
+        <div class="search-row">
+          <input id="searchBar" type="text" placeholder="Search companies, notes, quizzes..." />
+          <button class="btn" onclick="runSearch()">Search</button>
+        </div>
+        <div class="notice" id="searchResult">Search results will appear here.</div>
+      </div>
+      <div class="hero-card">
+        <h3>Daily Challenge</h3>
+        <p id="dailyChallenge">Solve 5 aptitude questions and earn a badge.</p>
+        <button class="btn" onclick="completeChallenge()">Complete Challenge</button>
+        <div class="grid-3" style="margin-top:16px">
+          <div class="notice"><b>120+</b><br><span class="muted">Companies</span></div>
+          <div class="notice"><b>5K+</b><br><span class="muted">Students</span></div>
+          <div class="notice"><b>92%</b><br><span class="muted">Success</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2>Portal Features</h2>
+      <div class="grid-4" id="featuresGrid"></div>
+    </section>
+
+    <section class="section">
+      <h2>Companies Hiring</h2>
+      <div class="company-list" id="companyChips"></div>
+      <div class="info-box" id="companyInfo">Select a company to view preparation notes.</div>
+    </section>
+
+    <section class="section" id="auth">
+      <h2>Login & Register</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Login</h3>
+          <input id="loginEmail" type="email" placeholder="Email" />
+          <input id="loginPass" type="password" placeholder="Password" />
+          <button class="btn" onclick="loginUser()">Login</button>
+        </div>
+        <div class="panel">
+          <h3>Register</h3>
+          <input id="regName" placeholder="Full Name" />
+          <input id="regEmail" type="email" placeholder="Email" />
+          <input id="regPass" type="password" placeholder="Password" />
+          <button class="btn" onclick="registerUser()">Register</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden" id="dashboard">
+      <h2>Student Dashboard</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Profile</h3>
+          <p><b>Name:</b> <span id="studentName">Student</span></p>
+          <p><b>Email:</b> <span id="studentEmail">-</span></p>
+          <p><b>Profile Status:</b> <span id="profileStatus">0%</span></p>
+          <p><b>Applied Jobs:</b> <span id="appliedJobs">0</span></p>
+        </div>
+        <div class="panel">
+          <h3>Progress Graph</h3>
+          <canvas id="graph" class="chart" width="600" height="220"></canvas>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="panel">
+          <h3>Notifications</h3>
+          <div id="notifications"></div>
+        </div>
+        <div class="panel">
+          <h3>Interview Tips</h3>
+          <div class="notice">Keep your resume short, practice aptitude daily, revise core concepts, and prepare company-specific answers.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="technical">
+      <h2>Technical Notes</h2>
+      <div class="grid-3">
+        <div class="mini-card"><h3>DSA</h3><p class="muted">Arrays, strings, recursion, trees, sorting, searching.</p></div>
+        <div class="mini-card"><h3>Web</h3><p class="muted">HTML, CSS, JS, DOM, fetch API, responsive design.</p></div>
+        <div class="mini-card"><h3>Database</h3><p class="muted">SQL, MongoDB, CRUD, indexing, relationships.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="quiz">
+      <h2>Aptitude Quiz</h2>
+      <div class="panel">
+        <div id="quizBox">Click start to begin the quiz.</div>
+        <div class="hero-actions">
+          <button class="btn" onclick="startQuiz()">Start Quiz</button>
+          <button class="btn btn-outline" onclick="resetQuiz()">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <h2>Coding Practice</h2>
+      <div class="grid-3">
+        <div class="mini-card"><h3>Easy</h3><p class="muted">Palindrome, factorial, sum of array.</p></div>
+        <div class="mini-card"><h3>Medium</h3><p class="muted">Two sum, reverse linked list, binary search.</p></div>
+        <div class="mini-card"><h3>Hard</h3><p class="muted">Dynamic programming, graphs, system design basics.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="interview">
+      <h2>AI Mock Interview</h2>
+      <div class="panel">
+        <p class="muted">UI placeholder for AI-based interview practice, voice interview, and feedback analysis.</p>
+        <div class="hero-actions">
+          <button class="btn">Start Mock Interview</button>
+          <button class="btn btn-outline">🎤 Voice Interview</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resume">
+      <h2>Resume Builder</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <input id="resumeName" placeholder="Full Name" />
+          <input id="resumeRole" placeholder="Target Role" />
+          <textarea id="resumeSummary" rows="5" placeholder="Professional Summary"></textarea>
+          <button class="btn" onclick="buildResume()">Generate Resume Preview</button>
+        </div>
+        <div class="panel">
+          <h3>Resume Preview</h3>
+          <div id="resumePreview" class="notice">Your resume preview will appear here.</div>
+          <button class="btn btn-outline" style="margin-top:12px">📄 Resume Analyzer</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="planner">
+      <h2>Study Planner</h2>
+      <div class="panel">
+        <div class="grid-2">
+          <input id="planTask" placeholder="Task" />
+          <input id="planDate" type="date" />
+        </div>
+        <button class="btn" onclick="addPlan()">Add Plan</button>
+        <div id="planList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="company">
+      <h2>Company Preparation</h2>
+      <div class="company-list">
+        <button class="chip" onclick="openCompany('tcs')">TCS</button>
+        <button class="chip" onclick="openCompany('infosys')">Infosys</button>
+        <button class="chip" onclick="openCompany('wipro')">Wipro</button>
+        <button class="chip" onclick="openCompany('accenture')">Accenture</button>
+        <button class="chip" onclick="openCompany('cognizant')">Cognizant</button>
+      </div>
+      <div class="info-box" id="companyPrep">Select a company above to load preparation notes.</div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Contact & Feedback</h2>
+      <div class="panel">
+        <input id="feedbackName" placeholder="Your Name" />
+        <textarea id="feedbackMsg" rows="5" placeholder="Your Feedback"></textarea>
+        <button class="btn" onclick="sendFeedback()">Send Feedback</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© 2026 Placement Preparation Portal</p>
+      <p class="muted">Single-file frontend starter.</p>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      user: JSON.parse(localStorage.getItem("pp_user") || "null"),
+      plans: JSON.parse(localStorage.getItem("pp_plans") || "[]"),
+      appliedJobs: JSON.parse(localStorage.getItem("pp_applied") || "[]"),
+      quizIndex: 0,
+      quizScore: 0
+    };
+
+    const companies = {
+      tcs:"TCS: aptitude, communication, basic coding, HR round.",
+      infosys:"Infosys: DSA basics, OOPs, SQL, project explanation.",
+      wipro:"Wipro: core CS, JavaScript, resume discussion.",
+      accenture:"Accenture: logical reasoning, case studies, behavioral questions.",
+      cognizant:"Cognizant: problem solving, web skills, aptitude."
+    };
+
+    const quiz = [
+      ["What does OOP stand for?","Object Oriented Programming"],
+      ["Time complexity of binary search?","O(log n)"],
+      ["HTTP stands for?","HyperText Transfer Protocol"],
+      ["Which method creates a new array from old array items?","map"],
+      ["What does SQL use to fetch data?","SELECT"]
+    ];
+
+    function $(id){ return document.getElementById(id); }
+
+    function renderFeatures(){
+      const arr = ["🔍 Search Bar","🏆 Daily Challenge","📅 Study Planner","📊 Progress Graph","🔔 Notifications","🎯 Interview Tips","📄 Resume Analyzer","🤖 AI Career Assistant","🎤 Voice Interview"];
+      $("featuresGrid").innerHTML = arr.map(x=>`<div class="feature-box">${x}</div>`).join("");
+    }
+
+    function renderCompanies(){
+      $("companyChips").innerHTML = Object.keys(companies).map(k=>`<button class="chip" onclick="openCompany('${k}')">${k.toUpperCase()}</button>`).join("");
+    }
+
+    function openCompany(name){
+      $("companyInfo").textContent = companies[name] || "No info found.";
+      $("companyPrep").innerHTML = `<h3>${name.toUpperCase()} Preparation</h3><p>${companies[name] || ""}</p><p class="muted">Revise company profile, interview rounds, and role-specific concepts before applying.</p>`;
+    }
+
+    function runSearch(){
+      const q = $("searchBar").value.trim();
+      $("searchResult").textContent = q ? `Showing results for "${q}"` : "Please type something to search.";
+    }
+
+    function completeChallenge(){ $("dailyChallenge").textContent = "Challenge completed! Keep the streak going tomorrow."; }
+
+    function registerUser(){
+      const user = { name:$("regName").value.trim(), email:$("regEmail").value.trim(), pass:$("regPass").value.trim() };
+      if(!user.name || !user.email || !user.pass) return alert("Please fill all register fields.");
+      localStorage.setItem("pp_tempUser", JSON.stringify(user));
+      alert("Registered successfully. Now login.");
+    }
+
+    function loginUser(){
+      const temp = JSON.parse(localStorage.getItem("pp_tempUser") || "null");
+      if(temp && temp.email === $("loginEmail").value.trim() && temp.pass === $("loginPass").value.trim()){
+        state.user = { ...temp, score: state.user?.score || 0 };
+        localStorage.setItem("pp_user", JSON.stringify(state.user));
+        $("dashboard").classList.remove("hidden");
+        $("studentName").textContent = state.user.name;
+        $("studentEmail").textContent = state.user.email;
+        updateDashboard();
+        drawGraph();
+      } else {
+        alert("Invalid login details.");
+      }
+    }
+
+    function updateDashboard(){
+      $("profileStatus").textContent = "70%";
+      $("appliedJobs").textContent = state.appliedJobs.length;
+      $("notifications").innerHTML = [
+        "New aptitude quiz is available.",
+        "Resume tips have been updated.",
+        "Mock interview slot is open."
+      ].map(n => `<div class="notice" style="margin-top:10px">${n}</div>`).join("");
+    }
+
+    function startQuiz(){ state.quizIndex = 0; state.quizScore = 0; showQuestion(); }
+    function resetQuiz(){ $("quizBox").innerHTML = "Click start to begin the quiz."; state.quizIndex = 0; state.quizScore = 0; }
+
+    function showQuestion(){
+      if(state.quizIndex >= quiz.length){
+        $("quizBox").innerHTML = `<div class="notice"><b>Quiz Completed.</b> Score: ${state.quizScore}/${quiz.length}</div>`;
+        if(state.user){ state.user.score = state.quizScore; localStorage.setItem("pp_user", JSON.stringify(state.user)); }
+        drawGraph();
+        return;
+      }
+      const [q] = quiz[state.quizIndex];
+      $("quizBox").innerHTML = `
+        <div style="font-size:1.1rem;margin-bottom:10px"><b>Q${state.quizIndex+1}.</b> ${q}</div>
+        <input id="quizAns" placeholder="Your answer" />
+        <div class="hero-actions"><button class="btn" onclick="checkAnswer()">Submit</button></div>
+      `;
+    }
+
+    function checkAnswer(){
+      const ans = $("quizAns").value.trim().toLowerCase();
+      if(ans === quiz[state.quizIndex][1].toLowerCase()) state.quizScore++;
+      state.quizIndex++;
+      showQuestion();
+    }
+
+    function buildResume(){
+      const name = $("resumeName").value.trim() || "Your Name";
+      const role = $("resumeRole").value.trim() || "Target Role";
+      const sum = $("resumeSummary").value.trim() || "Write a short professional summary here.";
+      $("resumePreview").innerHTML = `<h3>${name}</h3><p><b>Target Role:</b> ${role}</p><p>${sum}</p><p class="muted">Skills: HTML, CSS, JavaScript, DSA, Communication</p>`;
+    }
+
+    function addPlan(){
+      const task = $("planTask").value.trim();
+      const date = $("planDate").value;
+      if(!task || !date) return alert("Enter task and date.");
+      state.plans.push({task,date});
+      localStorage.setItem("pp_plans", JSON.stringify(state.plans));
+      $("planList").innerHTML = state.plans.map(p=>`<div class="plan-item" style="margin-top:10px">${p.date} — ${p.task}</div>`).join("");
+      $("planTask").value = "";
+      $("planDate").value = "";
+    }
+
+    function sendFeedback(){ alert("Thanks for your feedback!"); }
+
+    function drawGraph(){
+      const c = $("graph"); if(!c) return;
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height;
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--soft");
+      ctx.fillRect(0,0,w,h);
+      const bars = [{x:60,h:40,label:"Quiz"},{x:220,h:95,label:"Resume"},{x:380,h:140,label:"Planner"}];
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--primary");
+      bars.forEach(b=>{
+        ctx.fillRect(b.x,h-b.h-30,90,b.h);
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--text");
+        ctx.fillText(b.label,b.x+20,h-10);
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--primary");
+      });
+    }
+
+    function toggleTheme(){
+      document.documentElement.setAttribute("data-theme",
+        document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark"
+      );
+      localStorage.setItem("pp_theme", document.documentElement.getAttribute("data-theme"));
+      $("themeBtn").textContent = document.documentElement.getAttribute("data-theme")==="dark" ? "☀️ Light" : "🌙 Dark";
+      drawGraph();
+    }
+
+    function toggleMenu(){ $("menu").classList.toggle("open"); }
+
+    window.onload = function(){
+      const saved = localStorage.getItem("pp_theme");
+      if(saved==="dark") document.documentElement.setAttribute("data-theme","dark");
+      $("themeBtn").textContent = document.documentElement.getAttribute("data-theme")==="dark" ? "☀️ Light" : "🌙 Dark";
+      renderFeatures();
+      renderCompanies();
+      if(state.user){
+        $("dashboard").classList.remove("hidden");
+        $("studentName").textContent = state.user.name;
+        $("studentEmail").textContent = state.user.email;
+        updateDashboard();
+      }
+      $("planList").innerHTML = state.plans.map(p=>`<div class="plan-item" style="margin-top:10px">${p.date} — ${p.task}</div>`).join("");
+      if($("graph")) drawGraph();
+      const menuBtn = $("menuBtn");
+      if(menuBtn) menuBtn.onclick = toggleMenu;
+    };
+  </script>
+</body>
+</html>
